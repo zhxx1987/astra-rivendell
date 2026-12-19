@@ -1,0 +1,8 @@
+Unmodified Pyodide 0.27.7 binary distribution from npm package pyodide@0.27.7.
+Corresponding sources: https://github.com/pyodide/pyodide/tree/0.27.7
+CPython sources: https://github.com/python/cpython/tree/v3.12.7
+Pyodide and CPython license texts accompany this file.
+NumPy 2.0.2 WebAssembly wheel from the Pyodide 0.27.7 package index.
+Wheel SHA-256: ebb61241d962b98b21597d7ce43b67668a6d5bab3acec4fbe958657320d7cd08
+NumPy sources: https://github.com/numpy/numpy/tree/v2.0.2
+NumPy's license is included in the wheel.
