@@ -1,4 +1,4 @@
-(()=>{window.top===window&&window.addEventListener("DOMContentLoaded",()=>{if(!document.getElementById("render")||window.rivLoad)return;document.documentElement.lang="en",document.title="Rivendell   ·   Astra6.3 × Atlantis";const a=document.createElement("div");a.id="riv-cinema",a.innerHTML=`
+(()=>{window.top===window&&window.addEventListener("DOMContentLoaded",()=>{if(!document.getElementById("render")||window.rivLoad)return;document.documentElement.lang="en",document.title="Rivendell   ·   Astra6.3 × Atlantis";const v=document.createElement("div");v.id="riv-cinema",v.innerHTML=`
     <style>
     body{background:#070f10}
     body>:not(#render,#riv-cinema,script,style){display:none!important}
@@ -8,8 +8,8 @@
     .r-gold{color:var(--gold)}
     #riv-veil{position:absolute;inset:0;overflow:hidden;background:#091112;transition:opacity .9s;pointer-events:auto}
     #riv-veil.out{opacity:0;pointer-events:none}
-    #riv-veil img{position:absolute;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.9s}
-    #riv-veil img.lit{opacity:1}
+    #riv-veil img{position:absolute;width:100%;height:100%;object-fit:cover;opacity:0;inset:0}
+    #riv-veil img.lit,#riv-veil img.poster{opacity:1}
     #riv-veil .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,14,15,.52),rgba(7,17,17,.39) 30%,rgba(4,13,14,.03) 72%),linear-gradient(0deg,#061010 1%,transparent 37%,transparent 71%,#08101188)}
     #riv-veil .brand{position:absolute;left:var(--edge);top:6.8%;display:flex;gap:18px;align-items:center}
     #riv-veil .crest{width:clamp(35px,3.35vw,68px);height:auto;color:var(--gold)}
@@ -24,7 +24,7 @@
     #riv-veil .percent{font:clamp(23px,2.4vw,54px) Georgia,serif;font-variant-numeric:tabular-nums}
     #riv-veil .track{height:2px;background:#ffeabe35;margin-top:1.85vh}
     #riv-veil .progress{height:100%;width:1%;background:var(--gold);transition:width .65s;box-shadow:0 0 12px #ffc76980}
-    #riv-veil .study{position:absolute;right:var(--edge);top:8%;text-shadow:0 1px 6px black}
+    #riv-veil .study span{grid-area:1/1;opacity:0}#riv-veil .study{display:grid;text-align:right;position:absolute;right:var(--edge);top:8%;text-shadow:0 1px 6px black}
     @media(max-height:540px){#riv-veil pre{display:none}}
     @media(prefers-reduced-motion:reduce){#riv-veil img,#riv-veil .progress{transition:none}}
     </style>
@@ -49,5 +49,5 @@
         <span class="percent">1%</span></div>
         <div class="track" role="progressbar" aria-label="Scene build" aria-valuemin="0" aria-valuemax="100"><div class="progress"></div></div>
       </div>
-    </section>`,document.body.append(a);const t=e=>a.querySelector(e),d=t("#riv-veil"),v=[["43hmain","West Hall"],["01htwin","The twin bridges"],["02hwindow","From the hall window"],["04harcade","The golden arcade"],["06hgrass","Summer grass"],["03hjournal","The journal"],["18hverge","The verge"],["23harete","The falls"]],r=v.map(([e])=>{const i=new Image;return i.alt="",i.src="./assets/z"+e+".webp",d.prepend(i),i});let n=-1;function p(){let e=(n+1)%r.length;for(let i=0;i<r.length&&!r[e].naturalWidth;i++)e=(e+1)%r.length;n>=0&&!r[e].naturalWidth||(n=e,r.forEach((i,o)=>i.classList.toggle("lit",o===n)),t(".study").textContent="Viewport study    /    "+v[n][1])}p();const m=matchMedia("(prefers-reduced-motion:reduce)").matches?0:setInterval(p,9500);window.rivLoad={root:a,cover:d,el:t,stop(){clearInterval(m)},stage({percent:e,name:i,code:o}){if(t(".stage").textContent=i,t(".percent").textContent=e+"%",t(".track").setAttribute("aria-valuenow",e),t(".progress").style.width=e+"%",!o)return;const c=t("pre");c.replaceChildren();for(let s of o){const g=document.createElement("b"),l=s.indexOf("(");g.textContent=l>0?s.slice(0,l):s,c.append(g,(l>0?s.slice(l):"")+`
+    </section>`,document.body.append(v);const s=n=>v.querySelector(n),E=s("#riv-veil"),j=[["43hmain","West Hall"],["01htwin","The twin bridges"],["02hwindow","From the hall window"],["04harcade","The golden arcade"],["06hgrass","Summer grass"],["03hjournal","The journal"],["18hverge","The verge"],["23harete","The falls"]];function q(n,f,m){const o=matchMedia("(prefers-reduced-motion: reduce)"),h=n.querySelector(".study"),d=n.querySelector(".shade"),y=[];let L=null,u=!1,k=!1;const A=f.map(([l,a],r)=>{const t=new Image,e=document.createElement("span");t.alt="",t.decoding="async",r||(t.fetchPriority="high"),e.textContent=String(r+1).padStart(2,"0")+" / "+String(f.length).padStart(2,"0")+"    ·    "+a,h.append(e),n.insertBefore(t,d);const p={image:t,label:e,ready:!1};return t.src="./assets/z"+l+".webp?v="+m[l],t.decode().then(()=>{p.ready=!0,S()}).catch(()=>{t.remove(),e.remove()}),p});function S(){u||k||(k=!0,requestAnimationFrame(z))}function C(){for(const l of y)l.cancel();y.length=0}function z(l){if(k=!1,u)return;const a=A.filter(i=>i.ready);if(!a.length)return;L===null&&(L=l),C();const r=a.length,t=r*5e3,e=o.matches?0:900/t;function p(i,b){const w=i.animate(b.map(([g,c])=>({offset:g,opacity:c})),{duration:t,iterations:1/0});w.startTime=L,y.push(w)}for(const[i,{image:b,label:w}]of a.entries()){const g=i/r,c=(i+1)/r;b.classList.toggle("lit",i===0),i>0&&p(b,[[0,0],[g-e,0],[g,1],[i===r-1?c-e:c,1],[c,0],[1,0]]);const M=i===0?0:g-e/2,T=c-e/2,G=[[0,0],[M,0],[M,1],[T,1],[T,0],[1,0]];i===0&&e&&G.splice(-1,1,[1-e/2,0],[1-e/2,1],[1,1]),p(w,G)}}return o.addEventListener("change",S),function(){if(u)return;u=!0,o.removeEventListener("change",S),C();const a=A.find(r=>r.ready);a&&(a.image.classList.add("lit","poster"),a.label.style.opacity="1")}}const I=q(E,j,{"01htwin":"9721fb2e8f9c","02hwindow":"2ae1149a02c8","03hjournal":"1a6b037e9908","04harcade":"dd3a4df8ddad","06hgrass":"3f758d3c5412","18hverge":"46399ac77ecf","23harete":"6b4e706964db","43hmain":"805e2a2db4ff"});window.rivLoad={root:v,cover:E,el:s,stop:I,stage({percent:n,name:f,code:m}){if(s(".stage").textContent=f,s(".percent").textContent=n+"%",s(".track").setAttribute("aria-valuenow",n),s(".progress").style.width=n+"%",!m)return;const x=s("pre");x.replaceChildren();for(let o of m){const h=document.createElement("b"),d=o.indexOf("(");h.textContent=d>0?o.slice(0,d):o,x.append(h,(d>0?o.slice(d):"")+`
 `)}}}},{once:!0});})();
