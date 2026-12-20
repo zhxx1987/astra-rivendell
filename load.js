@@ -76,7 +76,7 @@ async function start(){
   guidance='Check your connection and make sure hardware acceleration is enabled in your browser.'
   window.rivAudio=audio
   audio.preload()
-  const {createViewer,light,mount}=await import('./assets/player.js?v=1e4b7bfd602c')
+  const {createViewer,light,mount}=await import('./assets/player.js?v=746524f17dfa')
   const renderer=await createViewer()
   guidance='The valley could not be generated. Check your connection, close other tabs to free memory and try again.'
   const scene=await generate(boot)
