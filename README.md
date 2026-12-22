@@ -16,7 +16,7 @@ Use desktop Google Chrome with WebGPU and hardware acceleration enabled. The bro
 * [Browser build](recipe.zip) contains the scene program and the Atlantis surface and material functions it uses. Three compact doorway charts preserve mesh connectivity and visibility samples for the fixed architecture.
 * [Worker](worker.js) downloads Pyodide 0.27.7 and NumPy 2.0.2 from jsDelivr, verifies them against the build and runs the program locally with [numerical kernels](nodes.js). It sends generated material pixels, mesh buffers and instance transforms to the WebGPU player.
 * [Player notices](assets/player.js.LEGAL.txt) and [runtime sources](vendor/SOURCES.txt) accompany this distribution.
-* Of the eight loading views, The golden arcade and The verge blend a depth-tested wireframe with the shaded view. The other six show the fully shaded scene. The player blends selected Opus excerpts of long ambient recordings into continuous soundscapes. Short events stay intact. The score is unchanged.
+* Of the eight loading views, The golden arcade and The verge blend a depth-tested wireframe with the shaded view. The other six show the fully shaded scene. The player blends selected Opus excerpts of long ambient recordings into continuous soundscapes. Short events stay intact. The score is **风筝越过钟楼 V2**.
 
 ## Preview locally
 

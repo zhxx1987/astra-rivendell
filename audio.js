@@ -1,9 +1,9 @@
 // Keep at most one request and one compressed Blob per recording. The player
 // owns decoding, spatialization and its existing decoded-buffer eviction policy.
 const base=new URL(document.querySelector('meta[name="rivendell-audio"]').content,document.baseURI)
-const files={"ambient_autumnNight.ogg":"bb159bd4dea124744320723f0988c6df06e4eb42865dcb9991fcc4a0d2415318","ambient_downpour.ogg":"a6b908ef29744d921436bfcb3783228fd1f544357909c1c695300f0aef8f859f","ambient_fire.ogg":"ec43252106e95fc20eb90da9d0c9590b9837cbf6ecaa2e65c798f9d4ea991371","ambient_forest.ogg":"1bff8f1549699f3e853ab1875f9bce853dbb6a41114a91a5501e58c3c1335f8f","ambient_forestStream.ogg":"94e977e31fb981c94fcf322e9b2ea539f8ea1cab3473971ede26abc12dd7739e","ambient_freeze.ogg":"078fe9569ed47d7fe3ea0323459115cf105274005e0e8c48d0e0898fe1dbbae2","ambient_rain.ogg":"4f4aedfead26909a58bbce9bc5cb4c68239cc21fc6ad9d363a1b8c4984929bc0","ambient_springNight.ogg":"7724097248e9836c7d9f02ce06c2de4d91d38e0f17cc18f3d3eb2406f585fd8e","ambient_stream.ogg":"748b740fdf763ff3b35ea0b0ccd8fc288e7b634b5a924a44004462296d2b91f1","ambient_streamFast.ogg":"116fbdbf5503248dee72645417abf3abed34990bd32eeeb43cc773693ad4d6af","ambient_summerNight.ogg":"4e296456cfcbfefd180ed38d29a941a002aa77d342ba53b76f0e6e0c5f9f9ede","ambient_waterfall.ogg":"d8e70b7a1a26b424fdf21cafad70a855439e9c34c44139e39546dfd94ef5b1c2","score.m4a":"eab8dcf0aff6dae810e626c5a6a322b6c14061cc56f02ffba1cfdb63dbbc433f"}
+const files={"ambient_autumnNight.ogg":"bb159bd4dea124744320723f0988c6df06e4eb42865dcb9991fcc4a0d2415318","ambient_downpour.ogg":"a6b908ef29744d921436bfcb3783228fd1f544357909c1c695300f0aef8f859f","ambient_fire.ogg":"ec43252106e95fc20eb90da9d0c9590b9837cbf6ecaa2e65c798f9d4ea991371","ambient_forest.ogg":"b2f2ebe485ae3e640dc4b84e3a677213f980c0ca78182e2956557639130fe584","ambient_forestStream.ogg":"52f0a5926d76e3f8cb98eafa2087b8b02bba42b3af084f2439c648945a02ca3e","ambient_freeze.ogg":"078fe9569ed47d7fe3ea0323459115cf105274005e0e8c48d0e0898fe1dbbae2","ambient_rain.ogg":"4f4aedfead26909a58bbce9bc5cb4c68239cc21fc6ad9d363a1b8c4984929bc0","ambient_springNight.ogg":"7724097248e9836c7d9f02ce06c2de4d91d38e0f17cc18f3d3eb2406f585fd8e","ambient_stream.ogg":"2f37b468b72b51c955a07a756c81e67217bc4579a10d037074373b8fa0bde884","ambient_streamFast.ogg":"116fbdbf5503248dee72645417abf3abed34990bd32eeeb43cc773693ad4d6af","ambient_summerNight.ogg":"4e296456cfcbfefd180ed38d29a941a002aa77d342ba53b76f0e6e0c5f9f9ede","ambient_waterfall.ogg":"d8e70b7a1a26b424fdf21cafad70a855439e9c34c44139e39546dfd94ef5b1c2","score-v2.mp3":"68ecf2344e009dbd706cad274a8252ab30440ccc9f41dc655752b686837f333b"}
 const pending=new Map(),loaded=new Map(),failed=new Set()
-const score='score.m4a'
+const score='score-v2.mp3'
 function read(name){
   if(!Object.hasOwn(files,name))return Promise.reject(Error('Unregistered audio'))
   if(loaded.has(name))return Promise.resolve(loaded.get(name))
@@ -17,7 +17,7 @@ function read(name){
     const data=await r.arrayBuffer()
     const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',data)),n=>n.toString(16).padStart(2,'0')).join('')
     if(!data.byteLength||hash!==files[name])throw Error('Invalid audio '+name)
-    const blob=new Blob([data],{type:name===score?'audio/mp4':'audio/ogg'})
+    const blob=new Blob([data],{type:name===score?'audio/mpeg':'audio/ogg'})
     failed.delete(name)
     loaded.set(name,blob)
     return blob
@@ -88,4 +88,5 @@ async function requireScore(boot,duration){
     }
   }
 }
-export const audio={preload,read,status,requireScore}
+// Match the previous score's loudness (-24.6 LUFS) to preserve the ambience balance.
+export const audio={preload,read,status,requireScore,scoreGain:0.372}

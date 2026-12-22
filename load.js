@@ -1,4 +1,4 @@
-import {audio} from './audio.js'
+import {audio} from './audio.js?v=5f329ef5f13e'
 const settings={"instance_contract":"atlantis-template-instances/1","stats":{"parts":71099,"prototypes":1672,"materials":28,"textureBindings":1229},"camera":{"far":2300,"fov":42,"height":900,"near":0.1,"position":[15,47,104],"target":[0,24,-10],"width":1600},"post":{"bloom":0.493,"bloomThreshold":1.9,"fog":true,"fogAmbientIntensity":1.21,"fogAnisotropy":0.37,"fogBaseHeight":31,"fogColor":[0.31,0.359,0.435],"fogDensity":0.00254,"fogHeightFalloff":0.003,"fogMaxOpacity":0.76,"fogShadows":true,"fogStart":14,"fogSteps":32,"fogSunIntensity":1.77,"glow":0.19,"lightShafts":0.26,"ssaoBias":0.009,"ssaoIntensity":1.03,"ssaoRadius":0.66,"vignette":0.07}}
 function generate(boot){
   const p={parts:Object.create(null),prototypes:Object.create(null),textures:Object.create(null),
@@ -76,7 +76,7 @@ async function start(){
   guidance='Check your connection and make sure hardware acceleration is enabled in your browser.'
   window.rivAudio=audio
   audio.preload()
-  const {createViewer,light,mount}=await import('./assets/player.js?v=a377cc236c63')
+  const {createViewer,light,mount}=await import('./assets/player.js?v=f4cba09ea5a6')
   const renderer=await createViewer()
   guidance='The valley could not be generated. Check your connection, close other tabs to free memory and try again.'
   const scene=await generate(boot)
